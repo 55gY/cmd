@@ -47,6 +47,7 @@ modules/*.sh      各功能实现,按需加载(.sh 后缀)
 - 分享链接需要**公钥**,而 config 只存**私钥** → 用 `xray x25519 -i <私钥>` 反推公钥。
 - **运行前检测**:已安装则输出现有配置 + `vless://` 分享链接(**不含二维码**),再询问是否重装(按统一约定:**回车=是**重装,输入 `n` 保留现有并退出);非交互(带参数/环境变量)自动继续。独立脚本另提供 `bash install.sh uninstall` 卸载并清理全部新增文件。
 - **Reality 不得启用 TCP Fast Open**(`fast-open=false`)。
+- **监听必须用 `"::"` 双栈**(IPv4 + IPv6), 不用 `0.0.0.0`(只绑 IPv4, 纯 IPv6 服务器上客户端连不上)。
 - `tls-verification` / `udp-relay` / `fast-open` 是 **Quantumult X 客户端**参数,**不属于**标准 `vless://` 分享链接,也**不写入服务端 config**;Clash 用 `udp` / `skip-cert-verify` / `tfo`。Reality 服务端没有“证书验证”字段。这三个开关**不做进脚本**。
 
 ---

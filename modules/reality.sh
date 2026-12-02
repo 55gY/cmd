@@ -146,7 +146,7 @@ _reality_write_config() {
   },
   "inbounds": [
     {
-      "listen": "0.0.0.0",
+      "listen": "::",    // 双栈: IPv4 + IPv6, 纯 IPv6 服务器也能用 (原 0.0.0.0 只绑 IPv4)
       "port": ${port},    // ***
       "protocol": "vless",
       "settings": {
